@@ -3,12 +3,25 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DEFAULT_TARGET = 'https://deadshot.io';
 
-const ALLOWED_HOSTS = new Set([
+// Change this to switch your main default site (e.g., 'https://kour.io', 'https://krunker.io', 'https://shellshock.io')
+const DEFAULT_TARGET = 'https://kour.io';
+
+// Base domains allowed (automatically permits subdomains like *.kour.io)
+const ALLOWED_BASE_DOMAINS = [
+  'kour.io',
+  'krunker.io',
+  'shellshock.io',
+  'venge.io',
   'deadshot.io',
-  'www.deadshot.io',
-]);
+];
+
+function isHostAllowed(hostname) {
+  const host = hostname.toLowerCase();
+  return ALLOWED_BASE_DOMAINS.some(
+    (domain) => host === domain || host.endsWith(`.${domain}`)
+  );
+}
 
 function resolveTarget(req) {
   if (!req.query.url) {
@@ -21,7 +34,8 @@ function resolveTarget(req) {
   try {
     const parsed = new URL(req.query.url);
     if (!['http:', 'https:'].includes(parsed.protocol)) return null;
-    if (!ALLOWED_HOSTS.has(parsed.hostname)) return null;
+    if (!isHostAllowed(parsed.hostname)) return null;
+
     return {
       origin: parsed.origin,
       path: `${parsed.pathname}${parsed.search}` || '/',
@@ -73,5 +87,7 @@ const server = app.listen(PORT, () => {
   console.log(`Proxy running on port ${PORT}`);
 });
 
+// Enable WebSocket upgrades on the HTTP server
+server.on('upgrade', proxy.upgrade);
 server.requestTimeout = 60000;
 server.headersTimeout = 65000;
