@@ -11,6 +11,8 @@ const ALLOWED_HOSTS = new Set([
   'www.cinejoy.pk',
   'nitro.car',
   'www.nitro.car',
+  'www.deadshot.io',
+  'deadshot.io',
 ]);
 
 function getTargetFromReq(req) {
