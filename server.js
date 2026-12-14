@@ -3,7 +3,7 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DEFAULT_TARGET = 'https://cinejoy.pk';
+const DEFAULT_TARGET = 'https://deadshot.io';
 
 // Add only domains you intentionally allow through your proxy
 const ALLOWED_HOSTS = new Set([
