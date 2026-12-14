@@ -5,7 +5,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Change this to switch your main default site (e.g., 'https://kour.io', 'https://krunker.io', 'https://shellshock.io')
-const DEFAULT_TARGET = 'https://kour.io';
+const DEFAULT_TARGET = 'https://krunker.io';
 
 // Base domains allowed (automatically permits subdomains like *.kour.io)
 const ALLOWED_BASE_DOMAINS = [
